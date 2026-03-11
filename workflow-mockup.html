@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Production Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0a0a;
+            --bg-surface: #141414;
+            --bg-surface-hover: #1f1f1f;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --accent-glow: rgba(220, 60, 40, 0.4);
+            --accent-main: #e54d2e;
+            --border-light: #262626;
+            --border-hover: #404040;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --success-color: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 20px 60px;
+            text-align: center;
+            background: radial-gradient(circle at top center, var(--accent-glow) 0%, transparent 50%);
+            border-bottom: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+            color: #fff;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #ff7a59, #e54d2e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 48px;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(229, 77, 46, 0.15);
+            color: var(--accent-main);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(229, 77, 46, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Stats Grid */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background-color: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px 40px;
+            min-width: 240px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-main);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-main);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        /* Overview Grids */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .card:hover::before {
+            background: linear-gradient(90deg, #ff7a59, #e54d2e);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 24px;
+            background: var(--bg-base);
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .tag {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d4d4d4;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Lists */
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li i {
+            color: var(--accent-main);
+            font-style: normal;
+        }
+
+        .feature-list-title {
+            font-weight: 500;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .feature-list-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover {
+            border-color: var(--border-hover);
+            color: white;
+            background-color: var(--bg-surface-hover);
+        }
+
+        .tab.active {
+            background-color: rgba(229, 77, 46, 0.1);
+            border-color: var(--accent-main);
+            color: var(--accent-main);
+        }
+
+        .flow-section {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .flow-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flow-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .flow-header h2 {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .flow-header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Workflow Timeline */
+        .workflow-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+        }
+
+        .workflow-step {
+            display: flex;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            gap: 24px;
+            position: relative;
+            transition: border-color 0.3s ease;
+        }
+
+        .workflow-step:hover {
+            border-color: var(--border-hover);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--accent-main);
+            font-size: 18px;
+        }
+
+        .step-content {
+            flex-grow: 1;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            color: #fff;
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin: 0 0 24px 0;
+        }
+
+        /* Agent Cards Grid */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .agent-card {
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-main);
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .agent-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(229, 77, 46, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 1px solid rgba(229, 77, 46, 0.2);
+        }
+
+        .agent-info h3 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .agent-info span {
+            font-size: 12px;
+            color: var(--accent-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .skills-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            color: #d4d4d4;
+            line-height: 1.5;
+        }
+
+        .skills-list li svg {
+            width: 16px;
+            height: 16px;
+            color: var(--success-color);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .arrow {
+            text-align: center;
+            color: var(--border-hover);
+            margin: -8px 0;
+            font-size: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .workflow-step {
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px;
+            }
+
+            .step-number {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .stat-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero">
+        <div class="badge">Enterprise Production Suite</div>
+        <h1>Your AI Marketing Team That Automates <span>Research, Sales & Growth</span></h1>
+        <p>A completely autonomous system powering the E-Signing To The Mars ecosystem. From strategic blueprinting to
+            final visual rendering.</p>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Specialized Workflows</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">15</div>
+                <div class="stat-label">AI Agents</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">21</div>
+                <div class="stat-label">Expert Skills</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Workflows Section -->
+        <div class="section-header">
+            <h2>5 Specialized Workflows</h2>
+            <p>Pre-built automation pipelines for seamless end-to-end execution.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h3>Campaign Execution</h3>
+                <p>Orchestrates the entire campaign plan by producing and merging text content and rich media assets.
+                </p>
+                <div class="tag-list">
+                    <span class="tag">campaign-execution.md</span>
+                    <span class="tag">Assembly</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>Content Production</h3>
+                <p>Creates converting copy based on campaign plans using the Multi-Agent Architecture and Brand
+                    Guidelines.</p>
+                <div class="tag-list">
+                    <span class="tag">content-production.md</span>
+                    <span class="tag">Copywriting</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🖼️</div>
+                <h3>Media Production</h3>
+                <p>Generates high-fidelity visual assets, featuring prompt strategy, brand guarding, and strict visual
+                    QA scoring.</p>
+                <div class="tag-list">
+                    <span class="tag">media-production.md</span>
+                    <span class="tag">Design</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💡</div>
+                <h3>Create Campaign</h3>
+                <p>The kickoff workflow. Formulates comprehensive marketing strategies and audience targeting plans from
+                    scratch.</p>
+                <div class="tag-list">
+                    <span class="tag">create-campaign.md</span>
+                    <span class="tag">Strategy</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <h3>Sales Execution</h3>
+                <p>Full-Funnel Sales & CRM Pipeline orchestration to capture leads, drive conversions, and retain
+                    customers.</p>
+                <div class="tag-list">
+                    <span class="tag">sales-execution.md</span>
+                    <span class="tag">Funnel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agents Section -->
+        <div class="section-header">
+            <h2>15 Specialized AI Agents</h2>
+            <p>Purpose-built agents divided into specialized departments for complete automation.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Content Production Dept.</h3>
+                <p>The team responsible for crafting persuasive text.</p>
+                <ul class="feature-list">
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">Content Strategist</div>
+                            <div class="feature-list-desc">Develops copy blueprints</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">Master Copywriter</div>
+                            <div class="feature-list-desc">Writes compelling PAS/AIDA copy</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">Brand Guardian & QA Scorer</div>
+                            <div class="feature-list-desc">Fact-checks and scores output</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h3>Media Production Dept.</h3>
+                <p>The team responsible for generating high-end visual assets.</p>
+                <ul class="feature-list">
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">Visual Strategist</div>
+                            <div class="feature-list-desc">Extracts visual prompts</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">AI Designer</div>
+                            <div class="feature-list-desc">The executor rendering the images</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">Visual Guardian & QA</div>
+                            <div class="feature-list-desc">Enforces brand limits & rejection loop</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>Strategy & Analysis Dept.</h3>
+                <p>The core intelligence driving market decisions.</p>
+                <ul class="feature-list">
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">Context Optimizer</div>
+                            <div class="feature-list-desc">Standardizes raw datasets</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">Data Analyst & SEO Spec.</div>
+                            <div class="feature-list-desc">Evaluates market gaps</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i>✓</i>
+                        <div>
+                            <div class="feature-list-title">Marketing Frameworks (AIDA/7P)</div>
+                            <div class="feature-list-desc">Applies structural logic</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="section-header">
+            <h2>21 Expert Skills</h2>
+            <p>Advanced, modular `.agent/skills/` invoked dynamically by the AI Designer and Copywriters.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">📷</div>
+                <h3>Photography Masteries</h3>
+                <div class="tag-list" style="margin-top: 0">
+                    <span class="tag">food-photography-expert</span>
+                    <span class="tag">lifestyle-photography-expert</span>
+                    <span class="tag">minimalist-architectural</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🖌️</div>
+                <h3>Design Masteries</h3>
+                <div class="tag-list" style="margin-top: 0">
+                    <span class="tag">3d-abstract-renderer</span>
+                    <span class="tag">cyberpunk-neon-artist</span>
+                    <span class="tag">product-mockup-generator</span>
+                    <span class="tag">typographic-poster-designer</span>
+                    <span class="tag">flat-lay-stylist</span>
+                    <span class="tag">branded-visual</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Copy & Strategy</h3>
+                <div class="tag-list" style="margin-top: 0">
+                    <span class="tag">marketing-mix-7p</span>
+                    <span class="tag">aida-framework</span>
+                    <span class="tag">porters-5-forces</span>
+                    <span class="tag">deck-creation</span>
+                    <span class="tag">data-analysis</span>
+                    <span class="tag">keyword-search</span>
+                </div>
+            </div>
+        </div>
+        <hr style="border: 0; height: 1px; background: var(--border-light); margin: 60px 0;">
+
+        <div class="section-header">
+            <h2>Detailed Execution Pipelines</h2>
+            <p>Step-by-step breakdown of active agents across our core workflows.</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('marketing')">Marketing Flow</button>
+            <button class="tab" onclick="switchTab('sales')">Sales Flow</button>
+            <button class="tab" onclick="switchTab('production')">Production Flow</button>
+        </div>
+        <!-- MARKETING FLOW -->
+        <div id="marketing" class="flow-section active">
+            <div class="flow-header">
+                <h2>End-to-End Marketing Campaign Execution</h2>
+                <p>From context optimization to final campaign launch presentation.</p>
+            </div>
+
+            <div class="workflow-timeline">
+
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Optimize Context & Research</h3>
+                        <p class="step-desc">Standardize raw brand inputs and run thorough market analysis.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">🧠</div>
+                                    <div class="agent-info">
+                                        <h3>context-optimizer</h3>
+                                        <span>Strategy & Context</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Context building & optimization</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Brand voice structuring</li>
+                                </ul>
+                            </div>
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">🔍</div>
+                                    <div class="agent-info">
+                                        <h3>seo-specialist</h3>
+                                        <span>Market Intelligence</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Comprehensive keyword search</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Competitor & gap analysis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Data Analysis & Framework Application</h3>
+                        <p class="step-desc">Analyze dataset and apply structural marketing frameworks.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">📊</div>
+                                    <div class="agent-info">
+                                        <h3>data-analyst</h3>
+                                        <span>Data & Metrics</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Advanced data analysis</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Performance metric evaluation</li>
+                                </ul>
+                            </div>
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">📐</div>
+                                    <div class="agent-info">
+                                        <h3>mkt-strategist</h3>
+                                        <span>Framework Integration</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Apply AIDA Framework logic</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Apply Marketing Mix 7P & Porter's 5 Forces</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Finalize Campaign Plan</h3>
+                        <p class="step-desc">Drafting and presenting the final polished marketing strategy.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">🎤</div>
+                                    <div class="agent-info">
+                                        <h3>campaign-presenter</h3>
+                                        <span>Showcase & Presentation</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Presentation deck creation</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Landing page copy consolidation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Campaign Execution & Production Delivery</h3>
+                        <p class="step-desc">Handing off the final plan to the production assembly line for content
+                            creation.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card" style="border-color: var(--success-color);">
+                                <div class="agent-header">
+                                    <div class="agent-icon" style="background-color: rgba(74, 222, 128, 0.1);">🚀</div>
+                                    <div class="agent-info">
+                                        <h3>multi-agent-system</h3>
+                                        <span>Production Delivery</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Route plan to Content & Media Production Workflows</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Deliver final assets and monitor publishing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SALES FLOW -->
+        <div id="sales" class="flow-section">
+            <div class="flow-header">
+                <h2>Full-Funnel Sales & CRM Execution</h2>
+                <p>Orchestrating leads from attraction to revenue expansion.</p>
+            </div>
+
+            <div class="workflow-timeline">
+
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Attraction (TOFU)</h3>
+                        <p class="step-desc">Lead generation and top-of-funnel engagement.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">🎯</div>
+                                    <div class="agent-info">
+                                        <h3>attraction-specialist</h3>
+                                        <span>Lead Generation</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Content gap analysis & intelligence</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Lead magnet conception</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Conversion (MOFU)</h3>
+                        <p class="step-desc">Nurturing leads via email campaigns and automated sequences.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">✉️</div>
+                                    <div class="agent-info">
+                                        <h3>email-wizard / conversion-specialist</h3>
+                                        <span>Email Orchestration</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Sequence template generation</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Dynamic content personalization</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Retention & Expansion (BOFU)</h3>
+                        <p class="step-desc">Maximizing lifetime value and generating referrals.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">📈</div>
+                                    <div class="agent-info">
+                                        <h3>upsell-maximizer / retention-specialist</h3>
+                                        <span>Revenue Expansion</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Upsell opportunity identification</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Referral system & loyalty loop design</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Reporting & Analysis</h3>
+                        <p class="step-desc">Compiling funnel data to generate an actionable sales report.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card" style="border-color: var(--success-color);">
+                                <div class="agent-header">
+                                    <div class="agent-icon" style="background-color: rgba(74, 222, 128, 0.1);">📊</div>
+                                    <div class="agent-info">
+                                        <h3>data-analyst</h3>
+                                        <span>Sales Reporting</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Compile metrics across all funnel stages</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Output unified `final-sales-report.md`</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCTION FLOW -->
+        <div id="production" class="flow-section">
+            <div class="flow-header">
+                <h2>Multi-Agent Content & Media Production</h2>
+                <p>Assembly line for high-quality, compliant text and visual assets.</p>
+            </div>
+
+            <div class="workflow-timeline">
+
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Strategy Phase</h3>
+                        <p class="step-desc">Establish robust blueprints for content and visuals based on campaign
+                            plans.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">📝</div>
+                                    <div class="agent-info">
+                                        <h3>content-strategist</h3>
+                                        <span>Copy Blueprinting</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Content generation strategy</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Objective & audience targeting formulation</li>
+                                </ul>
+                            </div>
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">🎨</div>
+                                    <div class="agent-info">
+                                        <h3>visual-strategist</h3>
+                                        <span>Visual Blueprinting</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Platform-optimized visual prompting</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Visual conceptualization</li>
+                                </ul>
+                            </div>
+                            <div class="agent-card" style="border-color: var(--accent-color);">
+                                <div class="agent-header">
+                                    <div class="agent-icon">⚖️</div>
+                                    <div class="agent-info">
+                                        <h3>Prompt Optimization Loop</h3>
+                                        <span>Strategist vs Guardian</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> <strong>Strategist:</strong> Formulates optimized visual & copy prompts
+                                    </li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> <strong>Guardian:</strong> Audits prompts against Brand Guidelines,
+                                        injecting negative constraints</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> <strong>Result:</strong> `approved-[visual/copy]-blueprint.md`</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Drafting & Execution</h3>
+                        <p class="step-desc">Generating the actual copy and rendering the media assets.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">✍️</div>
+                                    <div class="agent-info">
+                                        <h3>master-copywriter</h3>
+                                        <span>Drafting</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Persuasive storytelling (AIDA, PAS)</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Multi-agent copy assembly</li>
+                                </ul>
+                            </div>
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">🖼️</div>
+                                    <div class="agent-info">
+                                        <h3>ai-designer</h3>
+                                        <span>Image Generation</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Food/Lifestyle photography expertise</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Product mockup generation & typographic posters</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Compliance & Quality Assurance Phase</h3>
+                        <p class="step-desc">Ensuring brand standards, avoiding hallucinations, and grading impact.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">🛡️</div>
+                                    <div class="agent-info">
+                                        <h3>brand-guardian & qa-scorer</h3>
+                                        <span>Content QA</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Fact checking & formatting validation</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Conversion psychology scoring</li>
+                                </ul>
+                            </div>
+                            <div class="agent-card">
+                                <div class="agent-header">
+                                    <div class="agent-icon">🔬</div>
+                                    <div class="agent-info">
+                                        <h3>visual-guardian & qa-scorer</h3>
+                                        <span>Visual QA</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Elements & constraints verification</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Photorealism and Brand Alignment scoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Final Assembly & Merge</h3>
+                        <p class="step-desc">Merge approved images and text into a final cohesive media plan.</p>
+                        <div class="agents-grid">
+                            <div class="agent-card" style="border-color: var(--success-color);">
+                                <div class="agent-header">
+                                    <div class="agent-icon" style="background-color: rgba(74, 222, 128, 0.1);">✅</div>
+                                    <div class="agent-info">
+                                        <h3>social-media-producer</h3>
+                                        <span>Publishing</span>
+                                    </div>
+                                </div>
+                                <ul class="skills-list">
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Content plan mapping</li>
+                                    <li><svg viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clip-rule="evenodd" />
+                                        </svg> Social media ready format packaging</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.flow-section').forEach(s => s.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.flow-section').forEach(s => s.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

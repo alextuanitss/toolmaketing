@@ -1,0 +1,73 @@
+/* ── AI Marketing Skills — Shared Style Variables ── */
+/* Import this in any landing page or presentation for consistent theming */
+
+:root {
+  /* Core Palette */
+  --primary: #A855F7;
+  --primary-bright: #C084FC;
+  --primary-deep: #7C3AED;
+  --bg: #0A0A0F;
+  --surface: #1A1A2E;
+  --text: #E4E4E7;
+  --text-secondary: #A0A0B0;
+  --text-muted: #666;
+
+  /* Accents */
+  --accent-gold: #FBBF24;
+  --accent-cyan: #22D3EE;
+  --accent-pink: #EC4899;
+  --accent-green: #22C55E;
+  --accent-red: #EF4444;
+  --accent-blue: #3B82F6;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-bright));
+  --gradient-cta: linear-gradient(135deg, var(--primary), var(--primary-deep));
+  --gradient-hero: radial-gradient(ellipse at center top, rgba(168,85,247,0.15) 0%, transparent 60%);
+
+  /* Borders */
+  --border-subtle: 1px solid rgba(168, 85, 247, 0.12);
+  --border-medium: 1px solid rgba(168, 85, 247, 0.2);
+  --border-strong: 1px solid rgba(168, 85, 247, 0.4);
+
+  /* Shadows */
+  --shadow-glow: 0 0 20px rgba(168, 85, 247, 0.15);
+  --shadow-glow-strong: 0 8px 30px rgba(168, 85, 247, 0.4);
+
+  /* Spacing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Courier New', 'Fira Code', monospace;
+}
+
+/* ── Base reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Utility classes ── */
+.text-purple { color: var(--primary); }
+.text-cyan { color: var(--accent-cyan); }
+.text-gold { color: var(--accent-gold); }
+.text-green { color: var(--accent-green); }
+.text-red { color: var(--accent-red); }
+.text-muted { color: var(--text-secondary); }
+
+.bg-surface { background: var(--surface); }
+.border-subtle { border: var(--border-subtle); }
+
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
